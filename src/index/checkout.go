@@ -1,6 +1,9 @@
 package index
 
 import (
+	"os"
+	"path/filepath"
+
 	"github.com/kevin-hanselman/dud/src/agglog"
 	"github.com/kevin-hanselman/dud/src/cache"
 	"github.com/kevin-hanselman/dud/src/strategy"
@@ -14,6 +17,7 @@ func (idx Index) Checkout(
 	rootDir string,
 	strat strategy.CheckoutStrategy,
 	recursive bool,
+	removePrior bool,
 	checkedOut map[string]bool,
 	inProgress map[string]bool,
 	logger *agglog.AggLogger,
@@ -43,6 +47,7 @@ func (idx Index) Checkout(
 				rootDir,
 				strat,
 				recursive,
+				removePrior,
 				checkedOut,
 				inProgress,
 				logger,
@@ -52,7 +57,12 @@ func (idx Index) Checkout(
 		}
 	}
 	logger.Info.Printf("checking out stage %s\n", stagePath)
-	for _, art := range stg.Outputs {
+	for artPath, art := range stg.Outputs {
+		if removePrior {
+			if err := os.RemoveAll(filepath.Join(rootDir, artPath)); err != nil {
+				return err
+			}
+		}
 		if err := ch.Checkout(rootDir, *art, strat, nil); err != nil {
 			return err
 		}
