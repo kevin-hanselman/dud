@@ -21,9 +21,15 @@ func init() {
 		false,
 		"disable recursive operation on upstream stages",
 	)
+	checkoutCmd.Flags().BoolVar(
+		&removePrior,
+		"rm",
+		false,
+		"delete artifacts prior to checkout",
+	)
 }
 
-var useCopyStrategy, disableRecursion bool
+var useCopyStrategy, disableRecursion, removePrior bool
 
 var checkoutCmd = &cobra.Command{
 	Use:   "checkout [flags] [stage_file]...",
@@ -68,6 +74,7 @@ stage(s).`,
 				rootDir,
 				strat,
 				!disableRecursion,
+				removePrior,
 				checkedOut,
 				inProgress,
 				logger,
