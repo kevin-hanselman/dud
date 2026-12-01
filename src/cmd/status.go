@@ -15,6 +15,7 @@ import (
 
 func init() {
 	statusCmd.Flags().BoolVar(&debugStatus, "debug", false, "print verbose JSON instead of regular output")
+	statusCmd.Flags().BoolVar(&shortCircuitStatus, "short-circuit", false, "skip byte-level equality checks for faster status")
 	rootCmd.AddCommand(statusCmd)
 }
 
@@ -35,7 +36,8 @@ func writeStageStatus(writer io.Writer, stagePath string, status stage.Status) e
 }
 
 var (
-	debugStatus bool
+	debugStatus        bool
+	shortCircuitStatus bool
 
 	statusCmd = &cobra.Command{
 		Use:     "status [flags] [stage_file]...",
@@ -68,7 +70,7 @@ given stage(s).`,
 			indexStatus := make(index.Status)
 			for _, path := range paths {
 				inProgress := make(map[string]bool)
-				err := idx.Status(path, ch, rootDir, indexStatus, inProgress)
+				err := idx.Status(path, ch, rootDir, indexStatus, inProgress, shortCircuitStatus)
 				if err != nil {
 					fatal(err)
 				}
