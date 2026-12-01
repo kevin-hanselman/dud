@@ -16,6 +16,7 @@ func (idx Index) Status(
 	rootDir string,
 	out Status,
 	inProgress map[string]bool,
+	shortCircuit bool,
 ) error {
 	// Exit early if we've already recorded this Stage's status.
 	if _, ok := out[stagePath]; ok {
@@ -47,12 +48,12 @@ func (idx Index) Status(
 		var err error
 		ownerPath, _ := idx.findOwner(artPath)
 		if ownerPath == "" {
-			stageStatus.ArtifactStatus[artPath], err = ch.Status(rootDir, *art, false)
+			stageStatus.ArtifactStatus[artPath], err = ch.Status(rootDir, *art, shortCircuit)
 			if err != nil {
 				return err
 			}
 		} else {
-			if err := idx.Status(ownerPath, ch, rootDir, out, inProgress); err != nil {
+			if err := idx.Status(ownerPath, ch, rootDir, out, inProgress, shortCircuit); err != nil {
 				return err
 			}
 		}
@@ -60,7 +61,7 @@ func (idx Index) Status(
 
 	for artPath, art := range stg.Outputs {
 		var err error
-		stageStatus.ArtifactStatus[artPath], err = ch.Status(rootDir, *art, false)
+		stageStatus.ArtifactStatus[artPath], err = ch.Status(rootDir, *art, shortCircuit)
 		if err != nil {
 			return errors.Wrapf(err, "status: %s", art.Path)
 		}

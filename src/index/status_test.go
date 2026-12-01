@@ -54,7 +54,7 @@ func TestStatus(t *testing.T) {
 
 		outputStatus := make(Status)
 		inProgress := make(map[string]bool)
-		err := idx.Status("foo.yaml", &mockCache, rootDir, outputStatus, inProgress)
+		err := idx.Status("foo.yaml", &mockCache, rootDir, outputStatus, inProgress, false)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -89,7 +89,7 @@ func TestStatus(t *testing.T) {
 
 		outputStatus := make(Status)
 		inProgress := make(map[string]bool)
-		err = idx.Status("foo.yaml", &mockCache, rootDir, outputStatus, inProgress)
+		err = idx.Status("foo.yaml", &mockCache, rootDir, outputStatus, inProgress, false)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -124,7 +124,7 @@ func TestStatus(t *testing.T) {
 
 		outputStatus := make(Status)
 		inProgress := make(map[string]bool)
-		err := idx.Status("foo.yaml", &mockCache, rootDir, outputStatus, inProgress)
+		err := idx.Status("foo.yaml", &mockCache, rootDir, outputStatus, inProgress, false)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -164,7 +164,7 @@ func TestStatus(t *testing.T) {
 
 		outputStatus := make(Status)
 		inProgress := make(map[string]bool)
-		err := idx.Status("bar.yaml", &mockCache, rootDir, outputStatus, inProgress)
+		err := idx.Status("bar.yaml", &mockCache, rootDir, outputStatus, inProgress, false)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -216,7 +216,7 @@ func TestStatus(t *testing.T) {
 
 		outputStatus := make(Status)
 		inProgress := make(map[string]bool)
-		err := idx.Status("c.yaml", &mockCache, rootDir, outputStatus, inProgress)
+		err := idx.Status("c.yaml", &mockCache, rootDir, outputStatus, inProgress, false)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -275,7 +275,7 @@ func TestStatus(t *testing.T) {
 
 		outputStatus := make(Status)
 		inProgress := make(map[string]bool)
-		err := idx.Status("c.yaml", &mockCache, rootDir, outputStatus, inProgress)
+		err := idx.Status("c.yaml", &mockCache, rootDir, outputStatus, inProgress, false)
 		if err == nil {
 			t.Fatal("expected error")
 		}
@@ -321,7 +321,7 @@ func TestStatus(t *testing.T) {
 
 		outputStatus := make(Status)
 		inProgress := make(map[string]bool)
-		err := idx.Status("foo.yaml", &mockCache, rootDir, outputStatus, inProgress)
+		err := idx.Status("foo.yaml", &mockCache, rootDir, outputStatus, inProgress, false)
 		if err != nil {
 			t.Fatal(err)
 		}
