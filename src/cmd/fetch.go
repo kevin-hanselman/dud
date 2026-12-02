@@ -14,7 +14,15 @@ func init() {
 		false,
 		"don't operate recursively over Stage inputs",
 	)
+	fetchCmd.Flags().BoolVar(
+		&dryRun,
+		"dry-run",
+		false,
+		"print what would be fetched without modifying the cache",
+	)
 }
+
+var dryRun bool
 
 type noRemoteError struct{}
 
@@ -55,6 +63,10 @@ https://rclone.org/ for more information and installation instructions.`,
 
 		fetched := make(map[string]bool)
 		for _, path := range paths {
+			if dryRun {
+				logger.Info.Printf("[dry-run] would fetch stage %s from %s\n", path, remote)
+				continue
+			}
 			inProgress := make(map[string]bool)
 			if err := idx.Fetch(
 				path,

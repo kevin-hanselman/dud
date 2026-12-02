@@ -20,6 +20,12 @@ func init() {
 		false,
 		"don't operate recursively over Stage inputs",
 	)
+	pullCmd.Flags().BoolVar(
+		&dryRun,
+		"dry-run",
+		false,
+		"print what would be pulled without modifying the workspace or cache",
+	)
 }
 
 var pullCmd = &cobra.Command{
@@ -31,6 +37,10 @@ This command requires rclone to be installed on your machine. Visit
 https://rclone.org/ for more information and installation instructions.`,
 	Run: func(cmd *cobra.Command, args []string) {
 		fetchCmd.Run(cmd, args)
+		if dryRun {
+			logger.Info.Printf("[dry-run] would checkout stages after fetch\n")
+			return
+		}
 		// After fetch completes, remove its lock file so checkout can take
 		// control.
 		// TODO: Removing the lock file between operations is awkward and
