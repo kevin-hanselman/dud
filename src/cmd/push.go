@@ -13,6 +13,12 @@ func init() {
 		false,
 		"disable recursive operation on upstream stages",
 	)
+	pushCmd.Flags().BoolVar(
+		&dryRun,
+		"dry-run",
+		false,
+		"print what would be pushed without modifying the remote cache",
+	)
 	rootCmd.AddCommand(pushCmd)
 }
 
@@ -53,6 +59,10 @@ https://rclone.org/ for more information and installation instructions.`,
 
 		pushed := make(map[string]bool)
 		for _, path := range paths {
+			if dryRun {
+				logger.Info.Printf("[dry-run] would push stage %s to %s\n", path, remote)
+				continue
+			}
 			inProgress := make(map[string]bool)
 			if err := idx.Push(
 				path,
